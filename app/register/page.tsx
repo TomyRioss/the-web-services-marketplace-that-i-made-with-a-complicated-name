@@ -3,7 +3,7 @@ import { RegisterForm } from "@/app/register/RegisterForm";
 
 export const metadata: Metadata = {
   title: "Registrarse",
-  description: "Crea tu cuenta en Devta para descubrir y solicitar servicios de programación.",
+  description: "Crea tu cuenta en TTM Agencia para descubrir y solicitar servicios de programación.",
 };
 
 export default async function RegisterPage({

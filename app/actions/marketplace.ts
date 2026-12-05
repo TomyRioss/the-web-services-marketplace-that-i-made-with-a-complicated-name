@@ -331,7 +331,7 @@ async function sendOrderAssignmentEmail(to: string, developerName: string, servi
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM_EMAIL || "Devta <staff@ttmagencia.com>",
+      from: process.env.RESEND_FROM_EMAIL || "TTM Agencia <staff@ttmagencia.com>",
       to: [to],
       subject: `Te asignaron un pedido: ${serviceTitle.replace(/[\r\n]+/g, " ")}`,
       html: `<p>Hola ${safeName},</p><p>Te asignaron el pedido <strong>${safeServiceTitle}</strong>.</p><p><a href="${link}">Ver mis pedidos</a></p><p>Referencia: ${escapeHtml(orderId)}</p>`,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Devta",
+  title: "TTM Agencia",
 };
 
 const fontFamilies = [
@@ -32,7 +32,7 @@ export default function FontComparisonPage() {
           <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-foreground/10 pb-6 sm:mb-10">
             <div>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Devta
+                TTM Agencia
               </p>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                 12 tipografías para el CTA

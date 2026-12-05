@@ -130,7 +130,7 @@ export function DashboardPillNav({
 
         <Link
           href="/dashboard"
-          aria-label="Devta, ir al panel"
+          aria-label="TTM Agencia, ir al panel"
           className="hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green md:block"
         >
           <BrandLogo inverse />

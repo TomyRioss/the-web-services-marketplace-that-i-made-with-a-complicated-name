@@ -131,7 +131,7 @@ export async function sendOrderDeliveryByEmail(orderId: string, alternateEmail?:
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM_EMAIL || "Devta <staff@ttmagencia.com>",
+      from: process.env.RESEND_FROM_EMAIL || "TTM Agencia <staff@ttmagencia.com>",
       to: [recipient],
       subject: "Materiales finales de tu proyecto",
       html: `<p>Ya está lista la entrega de tu proyecto.</p><ul>${links}</ul><p>Los archivos estarán disponibles durante 30 días.</p>`,

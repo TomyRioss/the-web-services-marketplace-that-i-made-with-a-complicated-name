@@ -30,7 +30,7 @@ async function sendNotificationEmail(to: string, title: string, message: string,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM_EMAIL || "Devta <staff@ttmagencia.com>",
+      from: process.env.RESEND_FROM_EMAIL || "TTM Agencia <staff@ttmagencia.com>",
       to: [to],
       subject: title,
       html: `<p>${escapeHtml(message)}</p><p><a href="https://ttmagencia.com${escapeHtml(href)}">Ver mi pedido</a></p>`,

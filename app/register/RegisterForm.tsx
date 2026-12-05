@@ -68,7 +68,7 @@ export function RegisterForm({ googleError }: { googleError?: string }) {
             Desarrollo web, automatización y tiendas online con alcance, precio y plazo claros desde el inicio.
           </p>
 
-          <section aria-label="Servicios de Devta" className="mt-10 max-w-[540px] rounded-2xl border border-white/10 bg-[#111]/80 p-6 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)]">
+          <section aria-label="Servicios de TTM Agencia" className="mt-10 max-w-[540px] rounded-2xl border border-white/10 bg-[#111]/80 p-6 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)]">
             <p className="text-sm font-semibold text-white/90">Encontrá el servicio para tu negocio</p>
             <ul className="mt-5 flex flex-wrap gap-2.5">
               {["Programación web", "Automatización", "Tiendas online"].map((service) => (
@@ -85,7 +85,7 @@ export function RegisterForm({ googleError }: { googleError?: string }) {
       </aside>
 
       <div className="mt-20 mb-auto flex w-full flex-col items-center py-0 sm:mt-6 lg:col-start-2 lg:row-start-1 lg:my-0 lg:justify-self-center lg:py-10">
-        <Link href="/" aria-label="Devta, inicio" className="mb-7">
+        <Link href="/" aria-label="TTM Agencia, inicio" className="mb-7">
           <BrandLogo size="large" />
         </Link>
 

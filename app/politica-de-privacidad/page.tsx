@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { LegalDocument, type LegalSection } from "@/components/LegalDocument";
 
 export const metadata: Metadata = {
-  title: "Política de privacidad | Devta",
-  description: "Información sobre los datos personales que Devta trata y cómo ejercer tus derechos.",
+  title: "Política de privacidad | TTM Agencia",
+  description: "Información sobre los datos personales que TTM Agencia trata y cómo ejercer tus derechos.",
 };
 
 const sections: LegalSection[] = [
   {
     heading: "1. Quién trata tus datos",
     paragraphs: [
-      "Devta, el marketplace de TTM Co-Build, trata los datos personales necesarios para operar las cuentas y gestionar las solicitudes de servicios. Esta política aplica al sitio y a sus funciones de cuenta.",
+      "TTM Agencia, el marketplace de TTM Co-Build, trata los datos personales necesarios para operar las cuentas y gestionar las solicitudes de servicios. Esta política aplica al sitio y a sus funciones de cuenta.",
     ],
   },
   {
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
   return (
     <LegalDocument
       title="Política de privacidad"
-      description="Esta política describe qué información personal trata Devta, para qué la utiliza y cómo puedes ejercer tus derechos."
+      description="Esta política describe qué información personal trata TTM Agencia, para qué la utiliza y cómo puedes ejercer tus derechos."
       sections={sections}
     />
   );

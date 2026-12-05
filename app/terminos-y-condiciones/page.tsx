@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { LegalDocument, type LegalSection } from "@/components/LegalDocument";
 
 export const metadata: Metadata = {
-  title: "Términos y condiciones | Devta",
-  description: "Condiciones generales de uso de Devta y su marketplace de servicios digitales.",
+  title: "Términos y condiciones | TTM Agencia",
+  description: "Condiciones generales de uso de TTM Agencia y su marketplace de servicios digitales.",
 };
 
 const sections: LegalSection[] = [
   {
     heading: "1. Sobre estos términos",
     paragraphs: [
-      "Estos términos regulan el acceso y uso de Devta, el marketplace de TTM Co-Build para descubrir y solicitar servicios de programación web. Al crear una cuenta o usar el sitio, aceptas estas condiciones y la Política de privacidad.",
+      "Estos términos regulan el acceso y uso de TTM Agencia, el marketplace de TTM Co-Build para descubrir y solicitar servicios de programación web. Al crear una cuenta o usar el sitio, aceptas estas condiciones y la Política de privacidad.",
       "Si no estás de acuerdo, no uses la cuenta ni solicites servicios. Las condiciones particulares que se informen para un servicio u orden complementan estos términos; si hay una diferencia, prevalecen los derechos obligatorios que reconozca la ley aplicable.",
     ],
   },
@@ -31,7 +31,7 @@ const sections: LegalSection[] = [
   },
   {
     heading: "4. Uso permitido",
-    paragraphs: ["Usa Devta de forma lícita y respetuosa. No puedes:"],
+    paragraphs: ["Usa TTM Agencia de forma lícita y respetuosa. No puedes:"],
     bullets: [
       "Suplantar a otra persona, falsear información o acceder a cuentas ajenas.",
       "Publicar contenido ilegal, engañoso, discriminatorio o que infrinja derechos de terceros.",
@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
   {
     heading: "5. Contenido y propiedad intelectual",
     paragraphs: [
-      "El software, nombre, marca, diseño y contenido de Devta pertenecen a sus titulares o se usan con autorización. No los copies, modifiques ni distribuyas fuera de los usos permitidos por la ley o autorizados por escrito.",
+      "El software, nombre, marca, diseño y contenido de TTM Agencia pertenecen a sus titulares o se usan con autorización. No los copies, modifiques ni distribuyas fuera de los usos permitidos por la ley o autorizados por escrito.",
       "Conservas los derechos sobre el material que aportas. Al publicarlo o enviarlo para gestionar un servicio, autorizas su uso en la medida necesaria para mostrarlo, procesar la solicitud y prestar soporte. Los derechos sobre los entregables de un servicio se rigen por las condiciones acordadas para esa orden.",
     ],
   },
@@ -50,13 +50,13 @@ const sections: LegalSection[] = [
     heading: "6. Disponibilidad y responsabilidad",
     paragraphs: [
       "Trabajamos para mantener la plataforma disponible y segura, pero pueden ocurrir interrupciones, mantenimiento o errores. Podemos actualizar funciones y contenidos para operar y mejorar el servicio.",
-      "En la medida permitida por la ley, Devta no responde por daños causados por el uso indebido de la cuenta, interrupciones fuera de su control o contenido aportado por terceros. Esta sección no excluye garantías ni responsabilidades que la ley no permita excluir.",
+      "En la medida permitida por la ley, TTM Agencia no responde por daños causados por el uso indebido de la cuenta, interrupciones fuera de su control o contenido aportado por terceros. Esta sección no excluye garantías ni responsabilidades que la ley no permita excluir.",
     ],
   },
   {
     heading: "7. Restricción o cierre de cuenta",
     paragraphs: [
-      "Puedes dejar de usar Devta y solicitar el cierre de tu cuenta. Podemos limitar temporalmente el acceso cuando sea necesario para proteger la plataforma, a sus usuarios o cumplir una obligación legal. Cuando corresponda, informaremos el motivo y los pasos disponibles para resolverlo.",
+      "Puedes dejar de usar TTM Agencia y solicitar el cierre de tu cuenta. Podemos limitar temporalmente el acceso cuando sea necesario para proteger la plataforma, a sus usuarios o cumplir una obligación legal. Cuando corresponda, informaremos el motivo y los pasos disponibles para resolverlo.",
     ],
   },
   {
@@ -80,7 +80,7 @@ export default function TermsPage() {
   return (
     <LegalDocument
       title="Términos y condiciones"
-      description="Estas condiciones explican las reglas para usar Devta y solicitar servicios a través del marketplace."
+      description="Estas condiciones explican las reglas para usar TTM Agencia y solicitar servicios a través del marketplace."
       sections={sections}
     />
   );

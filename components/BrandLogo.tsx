@@ -14,7 +14,7 @@ export function BrandLogo({
   return (
     <span
       role="img"
-      aria-label="Devta"
+      aria-label="TTM Agencia"
       className={`inline-flex shrink-0 items-baseline font-sans font-extrabold italic leading-none tracking-[-0.075em] ${
         inverse
           ? "text-white"
@@ -23,7 +23,7 @@ export function BrandLogo({
             : "text-foreground"
       } ${isLarge ? "text-[2rem]" : "text-[1.65rem]"} ${className}`}
     >
-      Devta<span aria-hidden="true" className="ml-[0.06em] text-[1.12em] leading-none" style={{ color: "var(--accent-green)" }}>.</span>
+      TTM Agencia<span aria-hidden="true" className="ml-[0.06em] text-[1.12em] leading-none" style={{ color: "var(--accent-green)" }}>.</span>
     </span>
   );
 }

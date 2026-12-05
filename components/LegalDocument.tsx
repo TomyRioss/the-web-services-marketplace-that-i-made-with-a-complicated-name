@@ -20,7 +20,7 @@ export function LegalDocument({
   return (
     <main className="min-h-screen bg-[#191919] px-5 py-7 text-white sm:px-8 sm:py-10">
       <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4">
-        <Link href="/" aria-label="Devta, inicio"><BrandLogo /></Link>
+        <Link href="/" aria-label="TTM Agencia, inicio"><BrandLogo /></Link>
         <Link href="/register" className="text-sm text-white/75 underline-offset-4 hover:text-white hover:underline">Crear cuenta</Link>
       </div>
 

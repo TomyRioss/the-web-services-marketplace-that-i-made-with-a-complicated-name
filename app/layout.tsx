@@ -21,7 +21,7 @@ const michroma = Michroma({
 });
 
 export const metadata: Metadata = {
-  title: "Devta",
+  title: "TTM Agencia",
   description: "Encontrá y contratá servicios de programación con precios y plazos claros.",
 };
 

@@ -3,7 +3,7 @@ import { LoginForm } from "@/app/login/LoginForm";
 
 export const metadata: Metadata = {
   title: "Iniciar sesión",
-  description: "Inicia sesión en tu cuenta de Devta.",
+  description: "Inicia sesión en tu cuenta de TTM Agencia.",
 };
 
 export default async function LoginPage({

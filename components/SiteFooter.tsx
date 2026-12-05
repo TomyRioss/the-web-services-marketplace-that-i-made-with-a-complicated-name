@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 pb-6 pt-12 sm:px-8 sm:pt-14 lg:px-10 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(160px,0.6fr)_minmax(220px,0.8fr)] lg:gap-8">
           <div className="col-span-2 max-w-sm lg:col-span-1">
-            <Link href="/marketplace" aria-label="Devta, inicio" className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9E94F]">
+            <Link href="/marketplace" aria-label="TTM Agencia, inicio" className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9E94F]">
               <BrandLogo inverse size="large" />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-6 text-white/55">
@@ -54,7 +54,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-white/[0.08] pt-5 text-xs text-white/50 sm:mt-14 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Devta</span>
+          <span>© {new Date().getFullYear()} TTM Agencia</span>
           <span>Hecho para impulsar tu próximo proyecto.</span>
         </div>
       </div>

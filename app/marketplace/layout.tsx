@@ -33,7 +33,7 @@ export default async function MarketplaceLayout({
       <header className="fixed inset-x-0 top-9 z-50">
         <div>
           <div className="flex h-[72px] w-full items-center justify-between bg-secondary/40 px-3 md:hidden">
-            <Link href="/marketplace" aria-label="Devta">
+            <Link href="/marketplace" aria-label="TTM Agencia">
               <BrandLogo inverse size="large" />
             </Link>
             <MobileNavMenu />

@@ -217,7 +217,7 @@ export async function getStaffOrderDetails(orderId: string): Promise<StaffOrderD
   } catch {
     // Before the deliverables migration is applied, assigned order details stay readable.
   }
-  let assignedByName = "Equipo Devta";
+  let assignedByName = "Equipo TTM Agencia";
   if (record.assignedBy) {
     try {
       const author = await pb.collection("ttmcobuild_profiles").getOne(record.assignedBy) as { fullName?: string; email?: string };

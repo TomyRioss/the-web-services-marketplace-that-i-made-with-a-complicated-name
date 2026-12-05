@@ -32,7 +32,7 @@ export function LoginForm({ googleError }: { googleError?: string }) {
   return (
     <main className="flex min-h-screen flex-col items-center bg-[#191919] px-4 pt-8 pb-10 text-white sm:pt-12">
       <div className="mt-20 mb-auto flex w-full flex-col items-center py-0 sm:mt-6">
-        <Link href="/" aria-label="Devta, inicio" className="mb-7">
+        <Link href="/" aria-label="TTM Agencia, inicio" className="mb-7">
           <BrandLogo size="large" />
         </Link>
 

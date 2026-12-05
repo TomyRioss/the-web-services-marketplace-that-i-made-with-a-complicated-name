@@ -70,7 +70,7 @@ export function SiteCardNav({ role }: { role?: string }) {
     <CardNav
       ariaLabel="Navegación principal"
       logo={<BrandLogo inverse />}
-      logoAlt="Devta"
+      logoAlt="TTM Agencia"
       logoHref={authenticated ? "/dashboard" : "/marketplace"}
       items={items}
       cta={

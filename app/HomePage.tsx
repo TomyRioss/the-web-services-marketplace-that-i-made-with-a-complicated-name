@@ -26,7 +26,7 @@ const faqItems = [
   },
   {
     question: "¿De quién son los derechos comerciales y el código fuente?",
-    answer: "En la mayoría de los servicios, los derechos de uso comercial y el código fuente son tuyos. Las opciones más económicas frente a sus alternativas más elaboradas están identificadas como “Marca blanca”. En esos servicios, Devta conserva el código fuente.",
+    answer: "En la mayoría de los servicios, los derechos de uso comercial y el código fuente son tuyos. Las opciones más económicas frente a sus alternativas más elaboradas están identificadas como “Marca blanca”. En esos servicios, TTM Agencia conserva el código fuente.",
   },
   {
     question: "¿Tengo que pagar por adelantado?",

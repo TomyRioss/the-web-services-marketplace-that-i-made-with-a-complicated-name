@@ -4,15 +4,15 @@ import { ArrowUpRight } from "lucide-react";
 import { portfolioCategories, portfolioProjects } from "@/lib/portfolio-projects";
 
 export const metadata: Metadata = {
-  title: "Devta",
-  description: "Proyectos web, tiendas online y sistemas a medida realizados por Devta.",
+  title: "TTM Agencia",
+  description: "Proyectos web, tiendas online y sistemas a medida realizados por TTM Agencia.",
 };
 
 export default function PortfolioPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-5 pb-24 pt-12 md:px-8 md:pt-20">
       <header className="mb-14 max-w-4xl md:mb-20">
-        <p className="mb-5 text-xs uppercase tracking-[0.2em] text-accent-green">Devta</p>
+        <p className="mb-5 text-xs uppercase tracking-[0.2em] text-accent-green">TTM Agencia</p>
         <h1 className="max-w-4xl text-4xl leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-6xl">
           Ideas que ya están <span className="text-accent-green">en marcha.</span>
         </h1>

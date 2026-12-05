@@ -4,7 +4,7 @@ import { ArrowLeft, Sparkles } from "lucide-react";
 import { ChromeLaptopViewer } from "@/components/chrome-laptop/ChromeLaptopViewer";
 
 export const metadata: Metadata = {
-  title: "Devta",
+  title: "TTM Agencia",
   description: "Explorá en 3D una laptop abierta, esculpida en cromo líquido.",
 };
 
@@ -22,7 +22,7 @@ export default function ChromeLaptopPage() {
           </Link>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-foreground/60">
             <Sparkles aria-hidden="true" className="size-4 text-orange-600" />
-            Devta
+            TTM Agencia
           </div>
         </header>
 
@@ -52,7 +52,7 @@ export default function ChromeLaptopPage() {
         </div>
 
         <footer className="flex items-center justify-between border-t border-border pt-4 text-xs text-foreground/60">
-          <span>Devta</span>
+          <span>TTM Agencia</span>
           <span>Estudio de materiales</span>
         </footer>
       </div>

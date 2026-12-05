@@ -20,7 +20,7 @@ export function AppShell({
           <header className="fixed inset-x-0 top-9 z-50">
             <div>
               <div className="flex h-[72px] w-full items-center justify-between bg-secondary/40 px-3 md:hidden">
-                <Link href="/dashboard" aria-label="Devta, ir al panel">
+                <Link href="/dashboard" aria-label="TTM Agencia, ir al panel">
                   <BrandLogo inverse size="large" />
                 </Link>
                 <MobileNavMenu role={profile.role} />

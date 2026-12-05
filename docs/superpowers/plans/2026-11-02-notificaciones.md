@@ -8,7 +8,7 @@ Persistir notificaciones por usuario, mostrarlas en el dropover del panel y envi
 
 1. Revisar las guías de Next.js 16 instaladas y las migraciones actuales de PocketBase. Añadir una colección privada para notificaciones con relación al destinatario, tipo, texto, destino, pedido, fecha y lectura opcional.
 2. Añadir acciones de servidor autenticadas para consultar las cinco más recientes, contar pendientes y marcar como leída. Filtrar siempre por el usuario de la sesión.
-3. Reutilizar Resend y el remitente configurado `Devta <staff@ttmagencia.com>`. Crear una notificación al cliente y enviar el correo cuando se asigne un nuevo DEV, un DEV escriba en un pedido o cambie el estado. No duplicar eventos sin cambio. Mantener la notificación si falla el correo.
+3. Reutilizar Resend y el remitente configurado `TTM Agencia <staff@ttmagencia.com>`. Crear una notificación al cliente y enviar el correo cuando se asigne un nuevo DEV, un DEV escriba en un pedido o cambie el estado. No duplicar eventos sin cambio. Mantener la notificación si falla el correo.
 4. Convertir la campana actual en un botón accesible que abre el dropover, con últimos avisos, estado vacío, fecha, acceso a todos y orbe rojo cuando hay pendientes. Marcar como leída al navegar al destino.
 5. Completar la página de notificaciones existente con la lista completa y sus estados de lectura.
 6. Verificar roles, destinatarios, persistencia ante fallo de correo, estados sin cambios y UI en escritorio/móvil con el servidor ya activo. Revisar consola al recorrer los flujos y eliminar capturas temporales.

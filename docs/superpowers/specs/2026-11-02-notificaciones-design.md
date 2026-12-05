@@ -16,7 +16,7 @@ Mostrar avisos recientes en un dropover desde la campana del panel y notificar p
 
 Crear una colección privada `ttmcobuild_notifications` en PocketBase. Cada registro pertenece a un perfil y contiene tipo, título, cuerpo breve, destino, pedido relacionado, fecha de creación y fecha opcional de lectura. Las lecturas y escrituras pasan por acciones de servidor autenticadas, igual que los datos actuales.
 
-El destinatario de los tres eventos es el cliente dueño del pedido. La asignación notifica cuando cambia a un programador diferente. El correo de mensaje se envía solo cuando el autor es DEV y el pedido pertenece a un cliente. El cambio de estado notifica cuando el estado efectivamente cambia. Los tres correos usan el envío existente de Resend y `Devta <staff@ttmagencia.com>` como remitente configurado por defecto.
+El destinatario de los tres eventos es el cliente dueño del pedido. La asignación notifica cuando cambia a un programador diferente. El correo de mensaje se envía solo cuando el autor es DEV y el pedido pertenece a un cliente. El cambio de estado notifica cuando el estado efectivamente cambia. Los tres correos usan el envío existente de Resend y `TTM Agencia <staff@ttmagencia.com>` como remitente configurado por defecto.
 
 ## Flujo y errores
 

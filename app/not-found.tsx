@@ -4,15 +4,15 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "404 | Devta",
-  description: "No encontramos esta página. Volvé al inicio de Devta.",
+  title: "404 | TTM Agencia",
+  description: "No encontramos esta página. Volvé al inicio de TTM Agencia.",
 };
 
 export default function NotFound() {
   return (
     <main className="flex min-h-svh flex-col bg-background px-6 py-6 text-foreground sm:px-10 sm:py-8 lg:px-16">
       <header className="mx-auto flex w-full max-w-7xl items-center">
-        <Link href="/" aria-label="Devta, inicio" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green">
+        <Link href="/" aria-label="TTM Agencia, inicio" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green">
           <BrandLogo size="large" />
         </Link>
       </header>
