@@ -11,7 +11,7 @@ const googleJwks = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2
 
 function failureRedirect(request: NextRequest, source: string, error: string) {
   const destination = source === "login" ? "/login" : "/register";
-  return NextResponse.redirect(new URL(`${destination}?error=${error}`, request.url));
+  return NextResponse.redirect(new URL(`${destination}?error=${error}`, process.env.APP_URL || request.url));
 }
 
 export async function GET(request: NextRequest) {
@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
         code,
         client_id: clientId,
         client_secret: clientSecret,
-        redirect_uri: `${request.nextUrl.origin}/api/auth/google/callback`,
+        redirect_uri: `${new URL(process.env.APP_URL || request.url).origin}/api/auth/google/callback`,
         grant_type: "authorization_code",
         code_verifier: verifier,
       }),
@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
     }
 
     await createSession({ userId: profile.id, role: profile.role as Role });
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/dashboard", process.env.APP_URL || request.url));
   } catch {
     return failureRedirect(request, source, "google_failed");
   }

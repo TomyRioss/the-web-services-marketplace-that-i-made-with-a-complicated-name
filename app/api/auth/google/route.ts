@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
   const cookieStore = await cookies();
   cookieStore.delete("google_oauth_phone");
 
-  return NextResponse.redirect(new URL(`/api/auth/google?source=${source}`, request.url), 303);
+  return NextResponse.redirect(new URL(`/api/auth/google?source=${source}`, process.env.APP_URL || request.url), 303);
 }
 
 export async function GET(request: NextRequest) {
@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
   const cookieStore = await cookies();
 
   if (!clientId || !clientSecret) {
-    return NextResponse.redirect(new URL(`${returnPath}?error=google_unconfigured`, request.url));
+    return NextResponse.redirect(new URL(`${returnPath}?error=google_unconfigured`, process.env.APP_URL || request.url));
   }
 
   const state = randomBytes(32).toString("base64url");
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
   const authorizationUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authorizationUrl.search = new URLSearchParams({
     client_id: clientId,
-    redirect_uri: `${request.nextUrl.origin}/api/auth/google/callback`,
+    redirect_uri: `${new URL(process.env.APP_URL || request.url).origin}/api/auth/google/callback`,
     response_type: "code",
     scope: "openid email profile",
     state,
