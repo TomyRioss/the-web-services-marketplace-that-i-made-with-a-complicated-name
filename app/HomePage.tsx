@@ -9,10 +9,10 @@ import CursorGrid from "@/components/ui/CursorGrid";
 import ShapeGrid from "@/components/ShapeGrid";
 
 const serviceTypes = [
-  { title: "Programación Web", slug: "programacion-web", Icon: Code2 },
-  { title: "Automatización", slug: "automatizacion", Icon: Workflow },
-  { title: "SaaS desde cero", slug: "saas-desde-cero", Icon: PanelsTopLeft },
-  { title: "Tienda Online", slug: "tienda-online", Icon: ShoppingBag },
+  { title: "Programación Web", slug: "programacion-web", Icon: Code2, description: "Soluciones web a medida, integraciones, mejoras y modernización de páginas web existentes." },
+  { title: "Automatización", slug: "automatizacion", Icon: Workflow, description: "Automatizá procesos, soporte, ventas, tareas repetitivas y gestión de datos." },
+  { title: "SaaS desde cero", slug: "saas-desde-cero", Icon: PanelsTopLeft, description: "Tu software como servicio diseñado y construido desde cero, de la idea al lanzamiento." },
+  { title: "Tienda Online", slug: "tienda-online", Icon: ShoppingBag, description: "Tiendas e-commerce, catálogos web, portfolios y más." },
 ];
 
 const faqItems = [
@@ -226,7 +226,7 @@ export default async function MarketplacePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {serviceTypes.map(({ title, slug, Icon }) => (
+            {serviceTypes.map(({ title, slug, Icon, description }) => (
               <article
                 key={title}
                 className="group flex min-h-52 flex-col justify-between overflow-hidden rounded-xl border border-foreground/10 bg-card p-5 transition-colors hover:border-primary/40 hover:bg-secondary/60 motion-reduce:transition-none"
@@ -236,6 +236,7 @@ export default async function MarketplacePage() {
                 </span>
                 <span>
                   <span className="mb-3 block text-lg font-semibold leading-snug tracking-tight">{title}</span>
+                  <span className="mb-4 block max-w-md text-sm leading-relaxed text-muted-foreground">{description}</span>
                   <Link
                     href={`/marketplace/${slug}`}
                     className="inline-flex items-center gap-2 rounded-lg bg-accent-green px-3 py-2 font-sans text-xs font-semibold text-black transition-colors hover:bg-accent-green/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green"
