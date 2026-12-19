@@ -4,9 +4,7 @@ import { SmartLink } from "@/components/landing/SmartLink";
 import { WHATSAPP_URL } from "@/components/landing/constants";
 import { Button } from "@/components/ui/button";
 import { ChromeLaptopDivider } from "@/components/chrome-laptop/ChromeLaptopDivider";
-import Aurora from "@/components/ui/Aurora";
-import CursorGrid from "@/components/ui/CursorGrid";
-import ShapeGrid from "@/components/ShapeGrid";
+import { HeroAurora, HeroCursorGrid, ServicesShapeGrid } from "@/components/landing/LandingBackgrounds";
 
 const serviceTypes = [
   { title: "Programación Web", description: "Soluciones web a medida, integraciones, mejoras y modernización de páginas web existentes.", Icon: Code2 },
@@ -47,33 +45,10 @@ export default function HomePage() {
     <main className="flex-1">
       <section className="relative isolate flex items-center border-b border-foreground/10 bg-secondary/40 px-2 py-14 sm:px-8 sm:py-20 min-h-[calc(55svh+220px)] sm:min-h-[calc(60svh+220px)] md:min-h-[760px] lg:min-h-[max(780px,82svh)]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[72px] z-10 h-[65%] overflow-hidden md:-top-24">
-          <Aurora
-            colorStops={["#C9E94F", "#91AD4D", "#D9E78B"]}
-            amplitude={1.2}
-            blend={0.5}
-            brightness={0.72}
-            height={0.38}
-            layers={2}
-            opacity={0.78}
-            scale={0.52}
-            speed={0.72}
-          />
+          <HeroAurora />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-          <CursorGrid
-            cellSize={68}
-            color="#C9E94F"
-            gridColor="#C9E94F"
-            radius={180}
-            maxOpacity={0.32}
-            fillOpacity={0.018}
-            gridOpacity={0.035}
-            spotlight={0.58}
-            edgeFade={0.4}
-            clickPulse={false}
-            intro={false}
-            dpr={1}
-          />
+          <HeroCursorGrid />
         </div>
         <div className="relative z-20 mx-auto w-full max-w-7xl lg:max-w-none -translate-y-[212px] sm:-translate-y-[212px] md:-translate-y-8 lg:-translate-y-24">
           <h1 className="mx-auto max-w-none text-center text-balance font-hero text-[clamp(1.75rem,9vw,7rem)] font-normal uppercase leading-[1.04] tracking-[-0.04em] lg:text-[clamp(2rem,3.5vw,4.25rem)]">
@@ -175,24 +150,7 @@ export default function HomePage() {
 
       <section id="servicios" className="relative isolate scroll-mt-24 overflow-hidden px-4 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-          <ShapeGrid
-            cellSize={48}
-            lineWidth={1}
-            direction="diagonal"
-            speed={0.12}
-            lineColor="rgba(255,255,255,0.12)"
-            hoverColor="#C9E94F"
-            fillOpacity={0.06}
-            rainbow={false}
-            trail={0.45}
-            glow={0.18}
-            twinkle={0}
-            fade={0.15}
-            clickCascade={false}
-            intro={false}
-            opacity={0.58}
-            dpr={1}
-          />
+          <ServicesShapeGrid />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-7 flex items-end justify-between gap-4 border-b border-foreground/10 pb-4">
