@@ -173,8 +173,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <hr aria-hidden="true" className="mx-auto w-[calc(100%-2rem)] max-w-7xl border-foreground/10 sm:w-[calc(100%-4rem)]" />
-
       <section id="servicios" className="relative isolate scroll-mt-24 overflow-hidden px-4 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           <ShapeGrid

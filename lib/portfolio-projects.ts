@@ -16,7 +16,7 @@ export const portfolioProjects: PortfolioProject[] = [
     description: "Plataforma para crear sitios web mediante IA, con acompañamiento de desarrolladores humanos y seguimiento del proyecto en tiempo real.",
     url: "https://builto-jade.vercel.app/",
     cover: "/portfolio/builto-cover.png",
-    gallery: ["/portfolio/builto-gallery-1.png"],
+    gallery: [],
   },
   {
     id: "9s9t40tgqrl30mh",
@@ -25,7 +25,7 @@ export const portfolioProjects: PortfolioProject[] = [
     description: "Agencia tecnológica de Buenos Aires especializada en desarrollo web, e-commerce, landing pages, sistemas personalizados y automatizaciones.",
     url: "https://ttmagencia.com/",
     cover: "/portfolio/ttm-cover.png",
-    gallery: ["/portfolio/ttm-gallery-1.png"],
+    gallery: [],
   },
   {
     id: "h7235004v7tqpmw",
@@ -34,7 +34,7 @@ export const portfolioProjects: PortfolioProject[] = [
     description: "Sistema gastronómico todo-en-uno con menú digital por QR, pedidos online, reservas, fidelización, POS, inventario y estadísticas.",
     url: "https://platorest.com/",
     cover: "/portfolio/platorest-cover.png",
-    gallery: ["/portfolio/platorest-gallery-1.png"],
+    gallery: [],
   },
   {
     id: "orcuf7yqigvgmsv",
@@ -52,7 +52,7 @@ export const portfolioProjects: PortfolioProject[] = [
     description: "Experiencia digital para una empresa de organización y ambientación de eventos, con mobiliario, cristalería, catering y planificación personalizada.",
     url: "https://grupochalitabahia.com/",
     cover: "/portfolio/grupochalita-cover.png",
-    gallery: ["/portfolio/grupochalita-gallery-1.png"],
+    gallery: [],
   },
   {
     id: "g5arnjn8ffq945o",
