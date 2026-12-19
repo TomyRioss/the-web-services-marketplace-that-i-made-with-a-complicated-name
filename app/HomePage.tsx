@@ -1,7 +1,7 @@
-﻿import Link from "next/link";
 import { ArrowUpRight, Code2, PanelsTopLeft, Plus, ShoppingBag, Workflow } from "lucide-react";
-import { getPortfolioProjects } from "@/app/actions/marketplace";
-import { getSession } from "@/lib/auth/session";
+import { portfolioProjects } from "@/lib/portfolio-projects";
+import { SmartLink } from "@/components/landing/SmartLink";
+import { WHATSAPP_URL } from "@/components/landing/constants";
 import { Button } from "@/components/ui/button";
 import { ChromeLaptopDivider } from "@/components/chrome-laptop/ChromeLaptopDivider";
 import Aurora from "@/components/ui/Aurora";
@@ -9,10 +9,10 @@ import CursorGrid from "@/components/ui/CursorGrid";
 import ShapeGrid from "@/components/ShapeGrid";
 
 const serviceTypes = [
-  { title: "Programación Web", slug: "programacion-web", Icon: Code2 },
-  { title: "Automatización", slug: "automatizacion", Icon: Workflow },
-  { title: "SaaS desde cero", slug: "saas-desde-cero", Icon: PanelsTopLeft },
-  { title: "Tienda Online", slug: "tienda-online", Icon: ShoppingBag },
+  { title: "Programación Web", description: "Soluciones web a medida, integraciones, mejoras y modernización de páginas web existentes.", Icon: Code2 },
+  { title: "Automatización", description: "Automatizá procesos, soporte, ventas, tareas repetitivas y gestión de datos.", Icon: Workflow },
+  { title: "SaaS desde cero", description: "Tu software como servicio diseñado y construido desde cero, de la idea al lanzamiento.", Icon: PanelsTopLeft },
+  { title: "Tienda Online", description: "Tiendas e-commerce, catálogos web, portfolios y más.", Icon: ShoppingBag },
 ];
 
 const faqItems = [
@@ -38,26 +38,14 @@ const faqItems = [
   },
 ];
 
-export default async function MarketplacePage() {
-  const [portfolio, session] = await Promise.all([
-    getPortfolioProjects()
-      .then((services) => ({ services, unavailable: false }))
-      .catch(() => ({ services: [], unavailable: true })),
-    getSession(),
-  ]);
-  const portfolioItems = portfolio.services
-    .flatMap((service) =>
-      service.portfolioUrls.map((imageUrl, imageIndex) => ({
-        service,
-        imageUrl,
-        imageIndex,
-      }))
-    )
-    .sort((a, b) => b.service.createdAt.getTime() - a.service.createdAt.getTime());
+const portfolioItems = portfolioProjects.flatMap((project) =>
+  [project.cover, ...project.gallery].map((imageUrl, imageIndex) => ({ project, imageUrl, imageIndex }))
+);
 
+export default function HomePage() {
   return (
     <main className="flex-1">
-      <section className={`relative isolate flex items-center border-b border-foreground/10 bg-secondary/40 px-2 py-14 sm:px-8 sm:py-20 ${session ? "min-h-[55svh] sm:min-h-[60svh] lg:min-h-[82svh]" : "min-h-[calc(55svh+220px)] sm:min-h-[calc(60svh+220px)] md:min-h-[760px] lg:min-h-[max(780px,82svh)]"}`}>
+      <section className="relative isolate flex items-center border-b border-foreground/10 bg-secondary/40 px-2 py-14 sm:px-8 sm:py-20 min-h-[calc(55svh+220px)] sm:min-h-[calc(60svh+220px)] md:min-h-[760px] lg:min-h-[max(780px,82svh)]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[72px] z-10 h-[65%] overflow-hidden md:-top-24">
           <Aurora
             colorStops={["#C9E94F", "#91AD4D", "#D9E78B"]}
@@ -87,7 +75,7 @@ export default async function MarketplacePage() {
             dpr={1}
           />
         </div>
-        <div className={`relative z-20 mx-auto w-full max-w-7xl lg:max-w-none ${session ? "-translate-y-8 lg:-translate-y-24" : "-translate-y-[212px] sm:-translate-y-[212px] md:-translate-y-8 lg:-translate-y-24"}`}>
+        <div className="relative z-20 mx-auto w-full max-w-7xl lg:max-w-none -translate-y-[212px] sm:-translate-y-[212px] md:-translate-y-8 lg:-translate-y-24">
           <h1 className="mx-auto max-w-none text-center text-balance font-hero text-[clamp(1.75rem,9vw,7rem)] font-normal uppercase leading-[1.04] tracking-[-0.04em] lg:text-[clamp(2rem,3.5vw,4.25rem)]">
             <span className="block sm:inline lg:hidden">Tu equipo de</span>{" "}
             <span className="block sm:inline lg:hidden">desarrollo</span>{" "}
@@ -97,54 +85,50 @@ export default async function MarketplacePage() {
           </h1>
         </div>
 
-        {!session && (
-          <nav aria-label="Acciones principales" className="absolute inset-x-0 bottom-4 z-20 mx-auto flex w-[min(92vw,760px)] flex-col gap-3 md:hidden">
+        <nav aria-label="Acciones principales" className="absolute inset-x-0 bottom-4 z-20 mx-auto flex w-[min(92vw,760px)] flex-col gap-3 md:hidden">
             <p className="line-clamp-2 w-full whitespace-normal text-balance text-center text-[clamp(1.1rem,6vw,1.5rem)] font-medium leading-relaxed tracking-tight text-foreground/80 md:text-[clamp(1rem,2vw,1.7rem)]">
               Armar un proyecto <span className="underline decoration-accent-green decoration-2 underline-offset-4">NÚNCA</span> fue tan simple, rápido y confiable.
             </p>
             <Button
-              render={<Link href="/register" />}
+              render={<SmartLink href={WHATSAPP_URL} />}
               nativeButton={false}
               className="h-[52px] w-full rounded-xl border-accent-green bg-accent-green px-5 font-sans text-black hover:bg-accent-green/90 hover:text-black"
             >
               Comenzá sin costo
             </Button>
             <Button
-              render={<Link href="/login" />}
+              render={<SmartLink href={WHATSAPP_URL} />}
               nativeButton={false}
               variant="outline"
               className="h-[52px] w-full rounded-xl border-accent-green bg-transparent px-5 font-sans text-accent-green hover:bg-accent-green/10 hover:text-accent-green"
             >
-              Iniciar sesión
+              Escribinos por WhatsApp
             </Button>
           </nav>
-        )}
-        {!session && (
-          <nav aria-label="Acciones principales" className="absolute bottom-[20%] left-1/2 z-20 mx-auto hidden w-[min(92vw,760px)] -translate-x-1/2 flex-row flex-wrap justify-center gap-3 px-1 md:flex">
+        <nav aria-label="Acciones principales" className="absolute bottom-[20%] left-1/2 z-20 mx-auto hidden w-[min(92vw,760px)] -translate-x-1/2 flex-row flex-wrap justify-center gap-3 px-1 md:flex">
             <p className="line-clamp-2 w-full whitespace-normal text-balance text-center text-[clamp(1.1rem,6vw,1.5rem)] font-medium leading-relaxed tracking-tight text-foreground/80 md:text-[clamp(1rem,2vw,1.7rem)]">
               Armar un proyecto <span className="underline decoration-accent-green decoration-2 underline-offset-4">NÚNCA</span> fue tan simple, rápido y confiable.
             </p>
             <Button
-              render={<Link href="/register" />}
+              render={<SmartLink href={WHATSAPP_URL} />}
               nativeButton={false}
               className="h-[52px] min-w-0 flex-1 rounded-xl border-accent-green bg-accent-green px-2 font-sans text-xl text-black hover:bg-accent-green/90 hover:text-black md:text-2xl sm:px-4"
             >
               Comenzá sin costo
             </Button>
             <Button
-              render={<Link href="/login" />}
+              render={<SmartLink href={WHATSAPP_URL} />}
               nativeButton={false}
               variant="outline"
               className="h-[52px] min-w-0 flex-1 rounded-xl border-accent-green bg-transparent px-2 font-sans text-xl text-accent-green hover:bg-accent-green/10 hover:text-accent-green md:text-2xl sm:px-4"
             >
-              Iniciar sesión
+              Escribinos por WhatsApp
             </Button>
           </nav>
-        )}
-        <ChromeLaptopDivider reserveCtaSpace={!session} />
+        <ChromeLaptopDivider reserveCtaSpace />
       </section>
 
-      <section aria-labelledby="portfolio-title" className="px-4 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-8">
+      <section id="portfolio" aria-labelledby="portfolio-title" className="scroll-mt-24 px-4 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-col items-start justify-between gap-3 border-b border-foreground/10 pb-4 sm:mb-9 sm:flex-row sm:items-end">
             <h2 id="portfolio-title" className="w-full max-w-4xl text-balance text-[clamp(1.05rem,5vw,2.35rem)] font-normal leading-[1.15] tracking-[-0.025em] sm:w-auto">
@@ -153,53 +137,45 @@ export default async function MarketplacePage() {
             </h2>
           </div>
 
-          {portfolioItems.length === 0 ? (
-            <p className="py-8 text-sm text-muted-foreground">
-              {portfolio.unavailable
-                ? "No pudimos cargar los trabajos. Volvé a intentar en unos minutos."
-                : "Estamos preparando los primeros trabajos para mostrarte."}
-            </p>
-          ) : (
-            <div className="portfolio-marquee" role="region" aria-label="Trabajos recientes">
-              <div className="portfolio-track">
-                <div className="portfolio-set">
-                  {portfolioItems.map(({ service, imageUrl, imageIndex }) => (
-                    <Link
-                      key={`${service.id}-${imageIndex}`}
-                      href="/register"
-                      className="portfolio-card group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green"
-                      aria-label={`Registrarte desde el trabajo: ${service.title}`}
-                    >
-                      <div className="overflow-hidden rounded-xl bg-secondary/60">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={imageUrl}
-                          alt={`Captura ${imageIndex + 1} del sitio web ${service.title}`}
-                          className="aspect-[2.3/1] w-full object-cover"
-                        />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-                <div className="portfolio-set portfolio-set-clone" aria-hidden="true">
-                  {portfolioItems.map(({ service, imageUrl, imageIndex }) => (
-                    <div key={`${service.id}-${imageIndex}`} className="portfolio-card">
-                      <div className="overflow-hidden rounded-xl bg-secondary/60">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={imageUrl} alt="" className="aspect-[2.3/1] w-full object-cover" />
-                      </div>
+          <div className="portfolio-marquee" role="region" aria-label="Trabajos recientes">
+            <div className="portfolio-track [animation-duration:120s]!">
+              <div className="portfolio-set">
+                {portfolioItems.map(({ project, imageUrl, imageIndex }) => (
+                  <SmartLink
+                    key={`${project.id}-${imageIndex}`}
+                    href={WHATSAPP_URL}
+                    className="portfolio-card group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green"
+                    aria-label={`Consultar por WhatsApp un trabajo como: ${project.name}`}
+                  >
+                    <div className="overflow-hidden rounded-xl bg-secondary/60">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={imageUrl}
+                        alt={`Captura ${imageIndex + 1} del sitio web ${project.name}`}
+                        className="aspect-[2.3/1] w-full object-cover"
+                      />
                     </div>
-                  ))}
-                </div>
+                  </SmartLink>
+                ))}
+              </div>
+              <div className="portfolio-set portfolio-set-clone" aria-hidden="true">
+                {portfolioItems.map(({ project, imageUrl, imageIndex }) => (
+                  <div key={`${project.id}-${imageIndex}`} className="portfolio-card">
+                    <div className="overflow-hidden rounded-xl bg-secondary/60">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={imageUrl} alt="" className="aspect-[2.3/1] w-full object-cover" />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
       <hr aria-hidden="true" className="mx-auto w-[calc(100%-2rem)] max-w-7xl border-foreground/10 sm:w-[calc(100%-4rem)]" />
 
-      <section id="servicios" className="relative isolate scroll-mt-20 overflow-hidden px-4 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-24">
+      <section id="servicios" className="relative isolate scroll-mt-24 overflow-hidden px-4 pb-12 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pt-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
           <ShapeGrid
             cellSize={48}
@@ -226,7 +202,7 @@ export default async function MarketplacePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {serviceTypes.map(({ title, slug, Icon }) => (
+            {serviceTypes.map(({ title, description, Icon }) => (
               <article
                 key={title}
                 className="group flex min-h-52 flex-col justify-between overflow-hidden rounded-xl border border-foreground/10 bg-card p-5 transition-colors hover:border-primary/40 hover:bg-secondary/60 motion-reduce:transition-none"
@@ -235,14 +211,15 @@ export default async function MarketplacePage() {
                   <Icon className="size-5" strokeWidth={1.8} />
                 </span>
                 <span>
-                  <span className="mb-3 block text-lg font-semibold leading-snug tracking-tight">{title}</span>
-                  <Link
-                    href={`/marketplace/${slug}`}
+                  <span className="mb-2 block text-lg font-semibold leading-snug tracking-tight">{title}</span>
+                  <span className="mb-4 block max-w-md text-sm leading-relaxed text-muted-foreground">{description}</span>
+                  <SmartLink
+                    href={WHATSAPP_URL}
                     className="inline-flex items-center gap-2 rounded-lg bg-accent-green px-3 py-2 font-sans text-xs font-semibold text-black transition-colors hover:bg-accent-green/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green"
                   >
                     Solicitar {title}
                     <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
+                  </SmartLink>
                 </span>
               </article>
             ))}
@@ -258,7 +235,7 @@ export default async function MarketplacePage() {
               Contratá tu servicio en tres pasos
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Elegí lo que necesitás, contanos los detalles y coordiná con el desarrollador desde la plataforma.
+              Elegí lo que necesitás, contanos los detalles y coordiná con el equipo por WhatsApp.
             </p>
           </div>
 
@@ -266,9 +243,9 @@ export default async function MarketplacePage() {
             <li className="flex min-h-56 flex-col items-center rounded-2xl border border-accent-green/30 bg-card p-6 text-center transition-colors hover:border-accent-green/65 motion-reduce:transition-none">
               <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full border border-accent-green/30 bg-accent-green/10 text-lg font-semibold text-accent-green">1</span>
               <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-green">Paso 1</p>
-              <h3 className="mt-2 text-lg font-semibold">Creá tu cuenta</h3>
+              <h3 className="mt-2 text-lg font-semibold">Escribinos</h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Registrate para empezar y seguir tu pedido desde tu espacio.
+                Contactanos por WhatsApp para empezar.
               </p>
             </li>
             <li className="flex min-h-56 flex-col items-center rounded-2xl border border-accent-green/30 bg-card p-6 text-center transition-colors hover:border-accent-green/65 motion-reduce:transition-none">
@@ -276,7 +253,7 @@ export default async function MarketplacePage() {
               <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-green">Paso 2</p>
               <h3 className="mt-2 text-lg font-semibold">Elegí un servicio</h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Detallá lo que necesitás y abrí un ticket con tus especificaciones.
+                Detallá lo que necesitás y pasanos tus especificaciones.
               </p>
             </li>
             <li className="flex min-h-56 flex-col items-center rounded-2xl border border-accent-green/30 bg-card p-6 text-center transition-colors hover:border-accent-green/65 motion-reduce:transition-none">
@@ -284,18 +261,18 @@ export default async function MarketplacePage() {
               <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-green">Paso 3</p>
               <h3 className="mt-2 text-lg font-semibold">Recibí tu servicio</h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Conversá en tiempo real y seguí el trabajo hasta que tu servicio esté completo.
+                Conversá con el equipo y seguí el trabajo hasta que tu servicio esté completo.
               </p>
             </li>
           </ol>
 
           <div className="mt-8 flex justify-center">
-            <Link
-              href="/register"
+            <SmartLink
+              href={WHATSAPP_URL}
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent-green px-6 py-3 font-sans text-xs font-semibold text-black transition-colors hover:bg-accent-green/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-green"
             >
-              Registrarme
-            </Link>
+              Escribinos por WhatsApp
+            </SmartLink>
           </div>
         </div>
       </section>

@@ -1,25 +1,15 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
 
 export function WhatsAppSupport() {
-  const pathname = usePathname();
-  const isDashboard =
-    pathname === "/dashboard" ||
-    pathname.startsWith("/dashboard/") ||
-    pathname === "/admin" ||
-    pathname.startsWith("/admin/");
-
-  if (isDashboard) return null;
-
   return (
     <a
       href="https://wa.me/5491171410652"
       target="_blank"
       rel="noreferrer"
       aria-label="Contactar soporte por WhatsApp"
-      className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:bottom-6 sm:right-6"
     >
       <span
         aria-hidden="true"

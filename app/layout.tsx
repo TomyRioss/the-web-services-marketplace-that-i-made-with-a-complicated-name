@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Michroma } from "next/font/google";
-import { RoutePromoMarquee } from "@/components/RoutePromoMarquee";
 import { WhatsAppSupport } from "@/components/WhatsAppSupport";
 import "./globals.css";
 
@@ -36,7 +35,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${michroma.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <RoutePromoMarquee />
         {children}
         <WhatsAppSupport />
       </body>

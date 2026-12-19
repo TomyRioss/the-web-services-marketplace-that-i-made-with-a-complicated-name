@@ -1,6 +1,6 @@
 # TTM Agencia
 
-Marketplace de servicios de programación web. Los clientes exploran el catálogo y envían pedidos; el equipo administra publicaciones, usuarios y estados.
+Landing page de TTM Agencia (Next.js).
 
 ## Desarrollo
 
@@ -8,8 +8,6 @@ Marketplace de servicios de programación web. Los clientes exploran el catálog
 - `npm run build`: genera la versión de producción.
 - `npm run lint`: revisa el código.
 
-## Base de datos
+## Migración de datos
 
-La aplicación usa PocketBase. Configurá `POCKETBASE_URL`, `POCKETBASE_ADMIN_EMAIL`, `POCKETBASE_ADMIN_PASSWORD` y `SESSION_SECRET` en las variables privadas del entorno. Nunca uses prefijos `NEXT_PUBLIC_` para estos valores.
-
-Las colecciones privadas se crean con la migración en `pb_migrations`. La base SQLite anterior se conserva en `migration-source/ttmcobuild.sqlite` como fuente hasta completar la transferencia. Ejecutá `npm run migrate:sqlite-pocketbase` con la URL y el usuario superadmin de PocketBase configurados en `.env.local`.
+Los scripts `migrate:sqlite-pocketbase` y `migrate:sqlite-counts` se conservan para la migración SQLite → PocketBase (requieren `.env.pocketbase`).
