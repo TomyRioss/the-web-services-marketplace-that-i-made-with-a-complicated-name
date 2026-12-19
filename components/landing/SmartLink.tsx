@@ -7,7 +7,7 @@ export function SmartLink({ href, ...props }: SmartLinkProps) {
   const external = href.startsWith("http");
   return (
     <a
-      href={href}
+      href={href.startsWith("#") ? `/${href}` : href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
     />

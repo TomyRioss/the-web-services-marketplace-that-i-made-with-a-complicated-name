@@ -45,12 +45,12 @@ const items: CardNavItem[] = [
   {
     label: "Portfolio",
     description: "Conocé proyectos realizados por el equipo.",
-    links: [{ label: "Ver proyectos", href: "#portfolio" }],
+    links: [{ label: "Ver proyectos", href: "/#portfolio" }],
   },
   {
     label: "Servicios",
     description: "Conocé las soluciones disponibles para tu proyecto.",
-    links: [{ label: "Explorar servicios", href: "#servicios" }],
+    links: [{ label: "Explorar servicios", href: "/#servicios" }],
   },
   {
     label: "Personalizado",
@@ -72,7 +72,7 @@ export function LandingNav() {
       ariaLabel="Navegación principal"
       logo={<BrandLogo className="h-9" />}
       logoAlt="TTM Agencia"
-      logoHref="#inicio"
+      logoHref="/#inicio"
       items={items}
       cta={{ label: "Hablá con nosotros", href: WHATSAPP_URL }}
       theme="dark"

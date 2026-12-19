@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { FinalCta } from "@/components/landing/FinalCta";
 import { ArrowUpRight, Code2, PanelsTopLeft, Plus, ShoppingBag, Workflow } from "lucide-react";
 import { portfolioProjects } from "@/lib/portfolio-projects";
 import { SmartLink } from "@/components/landing/SmartLink";
@@ -43,14 +45,14 @@ const portfolioItems = portfolioProjects.flatMap((project) =>
 export default function HomePage() {
   return (
     <main className="flex-1">
-      <section className="relative isolate flex items-center border-b border-foreground/10 bg-secondary/40 px-2 py-14 sm:px-8 sm:py-20 min-h-[calc(55svh+220px)] sm:min-h-[calc(60svh+220px)] md:min-h-[760px] lg:min-h-[max(780px,82svh)]">
+      <section className="relative isolate flex flex-col items-center justify-center gap-8 border-b border-foreground/10 bg-secondary/40 px-2 py-14 sm:px-8 sm:py-20 min-h-[calc(100svh-72px)] md:flex-row md:justify-start md:gap-0 md:min-h-[760px] lg:min-h-[max(780px,82svh)]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-[72px] z-10 h-[65%] overflow-hidden md:-top-24">
           <HeroAurora />
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
           <HeroCursorGrid />
         </div>
-        <div className="relative z-20 mx-auto w-full max-w-7xl lg:max-w-none -translate-y-[212px] sm:-translate-y-[212px] md:-translate-y-8 lg:-translate-y-24">
+        <div className="relative z-20 mx-auto w-full max-w-7xl lg:max-w-none md:-translate-y-8 lg:-translate-y-24">
           <h1 className="mx-auto max-w-none text-center text-balance font-hero text-[clamp(1.75rem,9vw,7rem)] font-normal uppercase leading-[1.04] tracking-[-0.04em] lg:text-[clamp(2rem,3.5vw,4.25rem)]">
             <span className="block sm:inline lg:hidden">Tu equipo de</span>{" "}
             <span className="block sm:inline lg:hidden">desarrollo</span>{" "}
@@ -60,12 +62,12 @@ export default function HomePage() {
           </h1>
         </div>
 
-        <nav aria-label="Acciones principales" className="absolute inset-x-0 bottom-4 z-20 mx-auto flex w-[min(92vw,760px)] flex-col gap-3 md:hidden">
+        <nav aria-label="Acciones principales" className="relative z-20 mx-auto flex w-[min(92vw,760px)] flex-col gap-3 md:hidden">
             <p className="line-clamp-2 w-full whitespace-normal text-balance text-center text-[clamp(1.1rem,6vw,1.5rem)] font-medium leading-relaxed tracking-tight text-foreground/80 md:text-[clamp(1rem,2vw,1.7rem)]">
               Armar un proyecto <span className="underline decoration-accent-green decoration-2 underline-offset-4">NÚNCA</span> fue tan simple, rápido y confiable.
             </p>
             <Button
-              render={<SmartLink href={WHATSAPP_URL} />}
+              render={<Link href="/contact" />}
               nativeButton={false}
               className="h-[52px] w-full rounded-xl border-accent-green bg-accent-green px-5 font-sans text-black hover:bg-accent-green/90 hover:text-black"
             >
@@ -85,7 +87,7 @@ export default function HomePage() {
               Armar un proyecto <span className="underline decoration-accent-green decoration-2 underline-offset-4">NÚNCA</span> fue tan simple, rápido y confiable.
             </p>
             <Button
-              render={<SmartLink href={WHATSAPP_URL} />}
+              render={<Link href="/contact" />}
               nativeButton={false}
               className="h-[52px] min-w-0 flex-1 rounded-xl border-accent-green bg-accent-green px-2 font-sans text-xl text-black hover:bg-accent-green/90 hover:text-black md:text-2xl sm:px-4"
             >
@@ -257,6 +259,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FinalCta />
     </main>
   );
 }
